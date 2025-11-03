@@ -1,0 +1,279 @@
+# **GGSIPU – UNIT III & IV COMBINED ASSIGNMENT**  
+**Marks:** 60 | **Duration:** 2 Hours  
+**Name:** Pratham (AI&DS) 01313311923  
+**Filename:** `Unit3_4_Assignment_Pratham.md`  
+
+---
+
+## **SECTION A – Theory Questions (Long Answers)**
+
+---
+
+### **1. Explain polynomial time reducibility with example.**
+
+Polynomial time reducibility is a concept used to compare the complexity of problems.  
+A problem **A** is said to be *polynomial-time reducible* to another problem **B** (written as A ≤p B) if there exists a polynomial-time computable function **f** that converts any instance of A into an equivalent instance of B, such that solving B also gives a solution for A.
+
+This means that if B can be solved efficiently (in polynomial time), then A can also be solved efficiently using that reduction.
+
+**Example:**  
+Consider the **3-SAT** problem and the **Clique** problem.  
+3-SAT can be reduced to Clique in polynomial time. Each clause of the SAT formula is converted into a vertex set, and edges are added between non-conflicting literals. If there exists a clique of size equal to the number of clauses, the SAT formula is satisfiable.  
+Hence, 3-SAT ≤p Clique.
+
+---
+
+### **2. Define and differentiate:**
+
+#### (a) NP Packet Graph
+An **NP Packet Graph** represents network or graph-based problems that belong to the NP class. These involve finding paths, connectivity, or substructures (like Hamiltonian paths or vertex covers) where verifying a given solution can be done in polynomial time, though finding the solution may be hard.
+
+#### (b) NP Scheduling Problem
+An **NP Scheduling Problem** deals with optimizing task or job scheduling on machines or processors to minimize cost, time, or lateness. The number of combinations grows exponentially, but verifying a proposed schedule is possible in polynomial time.
+
+#### **Difference:**
+| Feature | NP Packet Graph | NP Scheduling Problem |
+|----------|------------------|------------------------|
+| **Focus** | Connectivity and structure within a graph | Ordering and timing of tasks |
+| **Example** | Hamiltonian Cycle, Travelling Salesman | Job Sequencing, Flow-Shop Scheduling |
+| **Type of Input** | Graph nodes and edges | Jobs, machines, time slots |
+
+---
+
+### **3. What is a non-deterministic algorithm? Give one example.**
+
+A **non-deterministic algorithm** is one that can “guess” a solution from several possibilities and then verify it in polynomial time. It does not necessarily follow a single fixed sequence of steps — rather, it explores multiple possibilities simultaneously (conceptually).
+
+In theory, such algorithms are part of the **NP** class, as they can verify the correctness of a guessed solution quickly even if finding it may take exponential time.
+
+**Example:**  
+The **N-Queen Problem** solved using backtracking acts like a non-deterministic algorithm — it tries all possible placements of queens and verifies which ones satisfy the “no attack” condition.
+
+---
+
+### **4. What is a state space tree? State two ways to search for an answer node.**
+
+A **State Space Tree** is a conceptual tree used to represent all possible states or configurations that can be reached in the process of solving a problem.  
+Each node in the tree represents a **partial or complete solution**, and the root represents the initial state.
+
+The tree is generated as the algorithm explores possible paths toward the goal (answer node).  
+It is mainly used in backtracking and branch-and-bound algorithms.
+
+**Two search methods:**
+1. **Depth-First Search (DFS):**  
+   Explores as far as possible along each branch before backtracking. Used in backtracking algorithms like N-Queens.
+2. **Breadth-First Search (BFS):**  
+   Explores all nodes at the current level before going deeper. Commonly used in shortest path problems and game tree searches.
+
+---
+
+### **5. Explain Boolean Satisfiability (SAT) problem with one example.**
+
+The **Boolean Satisfiability (SAT)** problem asks whether a given Boolean formula can be satisfied — that is, whether there exists an assignment of TRUE/FALSE values to variables such that the entire expression evaluates to TRUE.
+
+SAT was the **first problem proven to be NP-complete**.
+
+**Example:**  
+Formula:  
+```
+(A ∨ B) ∧ (¬A ∨ C)
+```
+We can assign: A = FALSE, B = TRUE, C = TRUE  
+Then, both clauses become TRUE, hence the formula is **satisfiable**.
+
+SAT forms the foundation for many NP-completeness proofs, such as Cook’s theorem.
+
+---
+
+### **6. Define Cook’s Theorem in one line and state one application.**
+
+**Cook’s Theorem (1971):**  
+It states that the **Boolean Satisfiability (SAT)** problem is **NP-complete**, meaning every problem in NP can be reduced to SAT in polynomial time.
+
+**Application:**  
+It serves as the foundation for proving other problems to be NP-complete. For example, 3-SAT, Hamiltonian Cycle, and Subset Sum are proven NP-complete by reduction from SAT.
+
+---
+
+### **7. Differentiate: P, NP, NP-complete, and NP-hard (with examples).**
+
+| Class | Definition | Solvable in Polynomial Time? | Examples |
+|-------|-------------|-------------------------------|-----------|
+| **P** | Problems solvable in polynomial time by a deterministic algorithm. | Yes | Sorting, Binary Search |
+| **NP** | Problems whose solutions can be verified in polynomial time. | Not necessarily | SAT, Hamiltonian Cycle |
+| **NP-Complete** | Problems that are both in NP and NP-Hard. A solution to one can solve all NP problems. | Unknown | 3-SAT, Subset Sum |
+| **NP-Hard** | Problems at least as hard as NP-Complete; may not even be verifiable in polynomial time. | No | Travelling Salesman (optimization), Halting Problem |
+
+---
+
+### **8. Explain the Hamiltonian Cycle problem in context of NP.**
+
+The **Hamiltonian Cycle Problem** asks whether a given graph contains a cycle that visits each vertex exactly once and returns to the starting vertex.
+
+It belongs to the **NP-complete** class because:
+- **Verification:** Given a sequence of vertices, checking whether it forms a Hamiltonian cycle takes polynomial time.
+- **Computation:** Finding such a cycle requires exploring exponentially many paths.
+
+This problem is used as a benchmark in graph theory and complexity studies to demonstrate NP-completeness.
+
+---
+
+## **SECTION B – Algorithm Applications & Coding**
+
+---
+
+### **9. Dijkstra’s Algorithm**
+
+**Core Logic:**  
+Dijkstra’s Algorithm finds the shortest path from a source node to all other nodes in a weighted, non-negative graph by continuously selecting the vertex with the minimum distance and updating its neighbors.
+
+**Pseudocode:**
+```pseudo
+Dijkstra(Graph, source):
+  for each vertex v in Graph:
+      dist[v] = ∞
+      prev[v] = NIL
+  dist[source] = 0
+  Q = set of all vertices
+
+  while Q is not empty:
+      u = vertex in Q with minimum dist[u]
+      remove u from Q
+
+      for each neighbor v of u:
+          if dist[v] > dist[u] + weight(u, v):
+              dist[v] = dist[u] + weight(u, v)
+              prev[v] = u
+
+  return dist[], prev[]
+```
+
+**Explanation:**  
+The algorithm keeps a list of tentative distances, repeatedly selecting the nearest unvisited vertex and updating the distances of its neighbors until all vertices are processed.
+
+---
+
+### **10. N-Queen Problem (Backtracking)**
+
+The **N-Queen problem** is to place N queens on an N×N chessboard so that no two queens threaten each other (no same row, column, or diagonal).
+
+**Recursive Function:**
+```pseudo
+SolveNQueens(board, row, N):
+  if row == N:
+     print(board)       # All queens placed successfully
+     return True
+  for col = 0 to N-1:
+     if isSafe(board, row, col):
+        board[row][col] = 1        # Place queen
+        if SolveNQueens(board, row + 1, N):
+            return True
+        board[row][col] = 0        # Backtrack
+  return False
+
+isSafe(board, row, col):
+  check column, and both diagonals for any existing queen
+```
+
+**Explanation:**  
+It uses recursion to try placing queens one by one in each row. If a conflict occurs, it backtracks to previous placements.
+
+---
+
+### **11. Dynamic Programming – 0/1 Knapsack Problem**
+
+**Given:**  
+Weights = {3, 4, 6, 5}  
+Profits = {2, 3, 1, 4}  
+Capacity = 8  
+
+**Goal:**  
+Maximize total profit without exceeding capacity.
+
+**DP Table Method:**
+```pseudo
+Knapsack(W, wt[], val[], n):
+  create dp[n+1][W+1]
+  for i = 0 to n:
+     for w = 0 to W:
+        if i == 0 or w == 0:
+           dp[i][w] = 0
+        else if wt[i-1] <= w:
+           dp[i][w] = max(val[i-1] + dp[i-1][w - wt[i-1]],
+                          dp[i-1][w])
+        else:
+           dp[i][w] = dp[i-1][w]
+  return dp[n][W]
+```
+
+**Result:**  
+The total maximum profit = **7** (by selecting items with weights 3 and 5).
+
+**Explanation:**  
+The dynamic programming approach builds solutions for smaller capacities and combines them to find the optimal one.
+
+---
+
+### **12. Travelling Salesman Problem – Branch and Bound**
+
+**Given Nodes:** A, B, C, D  
+**Weights:** AB=10, AC=6, AD=8, BC=5, BD=9, CD=7  
+
+**Goal:**  
+Find the minimum cost tour that visits each city exactly once and returns to the start.
+
+**Approach (Branch and Bound):**
+```pseudo
+TSP_BnB(cost[][], n):
+  bestCost = ∞
+  create root node with all cities unvisited except start
+  calculate lower bound = sum of two smallest edges from each city / 2
+  place node in priority queue based on bound
+
+  while queue not empty:
+      select node with least bound
+      if bound < bestCost:
+         expand by visiting next city
+         update cost and bound
+         if complete tour and cost < bestCost:
+             bestCost = cost
+         else:
+             enqueue new partial paths
+  return bestCost
+```
+
+**Explanation:**  
+The algorithm explores the least promising nodes later (pruning them) based on calculated lower bounds, improving efficiency.
+
+---
+
+### **13. Floyd–Warshall Algorithm**
+
+**Core Idea:**  
+It finds the shortest paths between all pairs of vertices by allowing each vertex to be an intermediate point between any two others.
+
+**Pseudocode:**
+```pseudo
+FloydWarshall(dist[][], n):
+  for k = 1 to n:
+     for i = 1 to n:
+        for j = 1 to n:
+           if dist[i][j] > dist[i][k] + dist[k][j]:
+               dist[i][j] = dist[i][k] + dist[k][j]
+
+  print(dist)
+```
+
+**Explanation:**  
+The algorithm uses dynamic programming.  
+Each iteration allows one additional intermediate vertex to shorten paths, ultimately yielding the all-pairs shortest path matrix.
+
+---
+
+## ✅ **End of Assignment**
+
+**Submission Format:**  
+`Unit3_4_Assignment_Pratham.md`
+
+**Submission Platform:**  
+GitHub Classroom
